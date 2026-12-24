@@ -14,8 +14,8 @@ function project(from) { // a fresh copy of the made-up bakery project, or of an
   return dir;
 }
 
-function ask(dir, text, { plain, resume, tools = 'Read,Glob,Grep,Skill,Edit,Write', block = 'Bash,PowerShell,Agent,WebSearch,WebFetch' } = {}) {
-  const args = ['-p', text, ...(plain ? [] : ['--plugin-dir', root]), ...(resume ? ['--resume', resume] : []),
+function ask(dir, text, { plain, resume, unsaved, tools = 'Read,Glob,Grep,Skill,Edit,Write', block = 'Bash,PowerShell,Agent,WebSearch,WebFetch' } = {}) {
+  const args = ['-p', text, ...(plain ? [] : ['--plugin-dir', root]), ...(resume ? ['--resume', resume] : []), ...(unsaved ? ['--no-session-persistence'] : []),
     '--setting-sources', 'project', '--strict-mcp-config', '--effort', 'medium',
     '--settings', JSON.stringify({ claudeMdExcludes: ['**/.claude/CLAUDE.md', path.join(home, 'CLAUDE.md').replace(/\\/g, '/')] }),
     '--output-format', 'stream-json', '--verbose', '--allowedTools', tools, '--disallowedTools', block];

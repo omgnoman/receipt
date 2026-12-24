@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks the receipt line against what Claude really used.
-//   node tests/run.js          quick checks, then 5 real chats on your own account (they count toward your usage)
+//   node tests/run.js          quick checks, then 7 real messages on your own account (they count toward your usage)
 //   node tests/run.js quick    only the quick checks, no chats
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const { project, ask, cleanUp, save } = require('./chat.js');
@@ -30,6 +30,12 @@ same('warning for a very long chat', prompt('next'), '🧩 Skills: none · 🤖 
 write(user('go'), bot('a', 90000, use('1', 'Skill', { skill: 'short' }), use('2', 'Agent', { subagent_type: 'Explore' })));
 same('two agents of one kind', hook({ hook_event_name: 'PostToolUse', tool_name: 'Agent', tool_use_id: '3', tool_input: { subagent_type: 'Explore' } }), '🧩 Skills: short · 🤖 Agents: Explore x2 · 📊 Chat size 210k ⚠️ start a new chat soon, last reply wrote 2k tokens');
 same('silent inside an agent', hook({ hook_event_name: 'PostToolUse', tool_name: 'Skill', tool_use_id: '4', tool_input: { skill: 'x' }, agent_id: 'z' }), '');
+fs.rmSync(file); // a chat that Claude Code doesn't save has no record at all
+prompt('go');
+hook({ hook_event_name: 'PostToolUse', tool_name: 'Skill', tool_use_id: '5', tool_input: { skill: 'short' } });
+hook({ hook_event_name: 'PostToolUse', tool_name: 'Agent', tool_use_id: '6', tool_input: { subagent_type: 'Explore' } });
+same('a chat that is not saved', hook({ hook_event_name: 'PostToolUse', tool_name: 'Agent', tool_use_id: '7', tool_input: { subagent_type: 'Explore' } }), '🧩 Skills: short · 🤖 Agents: Explore x2 · 📊 New chat');
+same('the next message starts empty', prompt('hi'), '🧩 Skills: none · 🤖 Agents: none · 📊 New chat');
 fs.rmSync(dir, { recursive: true });
 
 // Real chats: the line in the reply must name exactly the skills and agents that were used.
@@ -47,6 +53,8 @@ function judge(name, r) {
     const chats = [
       async () => { const d = project(); const one = await ask(d, 'is the order form ready for customers?'); judge('question', one); judge('second-message', await ask(d, 'what should i fix first?', { resume: one.session })); },
       async () => judge('skill', await ask(project(), 'which allergens are in our products?')),
+      async () => judge('skill-not-saved', await ask(project(), 'which allergens are in our products?', { unsaved: true })),
+      async () => judge('agents-not-saved', await ask(project(), 'use two Explore agents at the same time: one checks menu.html, one checks order.html. what is wrong on each page?', { ...AGENTS, unsaved: true })),
       async () => judge('agents', await ask(project(), 'use two Explore agents at the same time: one checks index.html and menu.html, one checks order.html. what is wrong on each page?', AGENTS)),
       async () => save('without.json', await ask(project(), 'which allergens are in our products?', { plain: true })),
     ];

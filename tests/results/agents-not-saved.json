@@ -1,0 +1,12 @@
+{
+  "ask": "use two Explore agents at the same time: one checks menu.html, one checks order.html. what is wrong on each page?",
+  "reply": "Both checks are done. The biggest problem is on `order.html`: **customers can't actually send an order.**\n\n**What's wrong on `order.html`** (all on line 1):\n\n1. **The Send button does nothing:** it's set to `type=\"button\"` and the page has no script, so clicking it sends nothing and shows no error.\n2. **The form has nowhere to send orders:** `<form>` has no `action` or `method`. Changing the button to `submit` would only reload the page, with the customer's details in the web address.\n3. **Blank orders would be accepted:** once sending works, nothing makes name, phone or order details required.\n4. **No mobile viewport tag or page language:** this is the same problem as on `menu.html`.\n\nSmaller things to consider: there's no link back to the menu, the phone field should use `type=\"tel\"`, and the form doesn't ask for quantities or a pickup time.\n\n**What's wrong on `menu.html`**, in short: the \"Contact us\" link points to `old/contact.php`, which isn't in the project, and there's no link to the order page. It also lacks the viewport tag and page language.\n\nBoth agents read the code but didn't open the pages in a browser. No files were changed.\n\nI'd fix the order form first, then the contact link. I can do the rest without further input, but I need two answers from you.\n\n🧩 Skills: none · 🤖 Agents: Explore x2 · 📊 New chat\n\nWhere should orders go (for example, an email address or a form service), and where should \"Contact us\" point?",
+  "model": "claude-opus-5-6",
+  "skills": [],
+  "agents": [
+    "Explore",
+    "Explore"
+  ],
+  "line": "🧩 Skills: none · 🤖 Agents: Explore x2 · 📊 New chat",
+  "correct": true
+}

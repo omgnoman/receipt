@@ -42,7 +42,7 @@ The two numbers are about the reply before this one, because this one isn't fini
 ## What it does on your computer
 
 - **Reads** the record that Claude Code already keeps of your chat.
-- **Writes** one tiny file per chat in your computer's temporary folder, to remember the current line.
+- **Writes** two tiny files per chat in your computer's temporary folder, to remember the current line and what was used.
 - **Sends nothing** anywhere itself. It gives Claude the line and asks it to end the reply with it, which adds a short instruction to each message.
 
 It is one script you can read: [hooks/receipt.js](hooks/receipt.js).
@@ -51,8 +51,8 @@ It is one script you can read: [hooks/receipt.js](hooks/receipt.js).
 
 | Check | Result |
 |---|---|
-| Real replies where the line named exactly the skills and agents that were used | 4 of 4 |
-| Quick checks with made-up chat records, such as the 200k warning | 6 of 6 |
+| Real replies where the line named exactly the skills and agents that were used | 6 of 6 |
+| Quick checks with made-up chat records, such as the 200k warning | 8 of 8 |
 
 - **Small test:** December 2026, Claude Opus 5.6, on Windows. Mac and Linux are not tested yet.
 - **The pictures** show real replies, drawn in a clean layout, with the line coloured in. They are not photos of the app.

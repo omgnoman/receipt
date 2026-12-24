@@ -1,6 +1,6 @@
 {
   "name": "receipt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds one line to the end of each Claude Code reply: which skills and agents were used, and how big the chat is.",
   "author": {
     "name": "omgnoman",

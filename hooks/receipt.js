@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const BIG_CHAT = 200000;
 
-const rows = f => fs.readFileSync(f, 'utf8').split('\n').flatMap(l => { try { return l ? [JSON.parse(l)] : []; } catch { return []; } });
+const rows = f => !fs.existsSync(f) ? [] : fs.readFileSync(f, 'utf8').split('\n').flatMap(l => { try { return l ? [JSON.parse(l)] : []; } catch { return []; } });
 const blocks = e => Array.isArray(e.message?.content) ? e.message.content : [{ type: 'text', text: e.message?.content || '' }];
 const textOf = e => blocks(e).filter(b => b.type === 'text').map(b => b.text).join('\n');
 const short = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1000 ? Math.round(n / 1000) + 'k' : String(n);
@@ -18,16 +18,16 @@ function isRequest(e) {
   return e.turnOrigin ? ['human', 'sdk'].includes(e.turnOrigin) : !blocks(e).some(b => b.type === 'tool_result');
 }
 
-// extra: a tool call that may not have reached the file yet. answered: skip a request that has no reply yet.
-function facts(file, { extra, answered } = {}) {
+// calls: tool calls the hook saw itself. They count even if the chat isn't saved, or isn't up to date yet. answered: skip a request that has no reply yet.
+function facts(file, { calls = [], answered } = {}) {
   const all = rows(file);
   let start = all.findLastIndex(isRequest);
   if (answered) while (start >= 0 && !all.slice(start).some(e => e.type === 'assistant')) start = all.slice(0, start).findLastIndex(isRequest);
-  if (start < 0) return null;
-  const main = all.slice(start), since = all[start].timestamp;
+  if (start < 0 && !calls.length) return null;
+  const main = start < 0 ? [] : all.slice(start), since = main[0]?.timestamp;
   const skills = new Set(), agents = new Map(), usage = new Map();
 
-  const slash = textOf(all[start]).match(/<command-name>\/?([^<]+)</);
+  const slash = main.length && textOf(main[0]).match(/<command-name>\/?([^<]+)</);
   if (slash) skills.add(slash[1]);
 
   const scan = (list, who) => {
@@ -45,8 +45,8 @@ function facts(file, { extra, answered } = {}) {
     }
   };
   scan(main, 'main');
-  if (extra && !main.some(e => blocks(e).some(b => b.type === 'tool_use' && b.id === extra.id)))
-    scan([{ type: 'assistant', message: { content: [{ type: 'tool_use', ...extra }] } }], 'main');
+  const known = new Set(main.flatMap(e => blocks(e).filter(b => b.type === 'tool_use').map(b => b.id)));
+  scan([{ type: 'assistant', message: { content: calls.filter(c => !known.has(c.id)).map(c => ({ type: 'tool_use', ...c })) } }], 'main');
   const dir = path.join(file.replace(/\.jsonl$/, ''), 'subagents');
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir, { recursive: true }).map(String).filter(f => f.endsWith('.jsonl')))
     scan(rows(path.join(dir, f)).filter(e => e.timestamp >= since), f);
@@ -73,6 +73,7 @@ if (process.argv[2]) {
 } else {
   const h = JSON.parse(fs.readFileSync(0, 'utf8'));
   const stats = path.join(os.tmpdir(), `claude-receipt-${h.session_id}.json`);
+  const seen = stats.replace(/json$/, 'calls.jsonl'); // one line per skill or agent used for this message
   const saved = () => { try { return JSON.parse(fs.readFileSync(stats, 'utf8')); } catch { return { usage: '', line: '' }; } };
 
   if (h.agent_id) {
@@ -80,23 +81,27 @@ if (process.argv[2]) {
   } else if (h.hook_event_name === 'UserPromptSubmit') {
     const file = fs.existsSync(h.transcript_path) ? h.transcript_path : null;
     if (/^\s*<task-notification>/.test(h.prompt || '')) {
-      const f = file && facts(file);
+      const f = file && facts(file, { calls: rows(seen) });
       if (f) tell(h.hook_event_name, `Receipt line for this reply is now:\n${used(f)}${saved().usage}`);
     } else {
       const last = file && facts(file, { answered: true });
       const usage = last ? ` · 📊 Chat size ${short(last.chat)}${last.chat > BIG_CHAT ? ' ⚠️ start a new chat soon' : ''}, last reply wrote ${short(last.out)} tokens` : ' · 📊 New chat';
       const cmd = (h.prompt || '').match(/^\/([\w:-]+)/);
       const line = used({ skills: new Set(cmd ? [cmd[1]] : []), agents: new Map() });
-      fs.writeFileSync(stats, JSON.stringify({ usage, line }));
+      fs.writeFileSync(stats, JSON.stringify({ usage, line, cmd: cmd?.[1] }));
+      fs.writeFileSync(seen, '');
       tell(h.hook_event_name, [
         `End every final reply with the receipt line, on its own line, copied exactly (a closing question goes after it). Later messages may update it; use the newest. Never fill it in from memory. Receipt line:`,
         line + usage].join('\n'));
     }
   } else if (h.hook_event_name === 'PostToolUse') {
     if (/^(Skill|Agent|Task)$/.test(h.tool_name)) {
-      const f = facts(h.transcript_path, { extra: { id: h.tool_use_id, name: h.tool_name, input: h.tool_input } });
-      const old = saved(), line = f && used(f);
-      if (line && line !== old.line) {
+      const { skill, subagent_type } = h.tool_input || {};
+      fs.appendFileSync(seen, JSON.stringify({ id: h.tool_use_id, name: h.tool_name, input: { skill, subagent_type } }) + '\n');
+      const f = facts(h.transcript_path, { calls: rows(seen) }), old = saved();
+      if (old.cmd) f.skills = new Set([old.cmd, ...f.skills]);
+      const line = used(f);
+      if (line !== old.line) {
         fs.writeFileSync(stats, JSON.stringify({ ...old, line }));
         tell(h.hook_event_name, `Receipt line for this reply is now:\n${line}${old.usage}`);
       }
