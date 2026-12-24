@@ -1,0 +1,15 @@
+{
+  "name": "receipt",
+  "description": "Adds one line to the end of each Claude Code reply: which skills and agents were used, and how big the chat is.",
+  "owner": {
+    "name": "omgnoman",
+    "url": "https://github.com/omgnoman"
+  },
+  "plugins": [
+    {
+      "name": "receipt",
+      "source": "./",
+      "description": "Adds one line to the end of each Claude Code reply: which skills and agents were used, and how big the chat is."
+    }
+  ]
+}

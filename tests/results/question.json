@@ -1,0 +1,9 @@
+{
+  "ask": "is the order form ready for customers?",
+  "reply": "No, the order form isn't ready: **pressing Send does nothing.** The button in `order.html:1` is a plain `type=\"button\"` with no script behind it, and the form has no address to send to. A customer could fill it in and think they'd ordered, but you'd never receive it.\n\n**Fix before launch**\n- **Sending:** connect the form to something that delivers orders to you, such as a form service or your own server.\n- **Confirmation:** show a \"we got your order\" message, and an error if sending fails.\n- **Required fields:** name, phone and order can all be left blank at the moment.\n- **Pickup details:** there's nowhere to give a pickup date or time, so you'd have to call each customer.\n- **Contact link:** \"Contact us\" on the menu page goes to `old/contact.php`, which isn't in this project. Unless that page exists on your live server, customers have no fallback if the form fails.\n\n**Worth improving**\n- **Mobile layout:** there's no viewport tag, so pages will look tiny on phones.\n- **Choosing items:** the order is one free-text box with no menu, prices or quantities beside it. A link to the menu or a quantity field per item would cut down on mistakes.\n\nI checked this by reading the files, not by running the site in a browser.\n\nI can fix everything except the delivery part now, but that needs a decision from you. For a small static site like this, I'd use a form service that emails you each order, as you wouldn't need to run a server.\n\n🧩 Skills: none · 🤖 Agents: none · 📊 New chat\n\nDo you want orders to arrive by email through a form service, or do you already have a server they should go to?",
+  "model": "claude-opus-5-6",
+  "skills": [],
+  "agents": [],
+  "line": "🧩 Skills: none · 🤖 Agents: none · 📊 New chat",
+  "correct": true
+}

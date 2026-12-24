@@ -1,0 +1,12 @@
+{
+  "ask": "use two Explore agents at the same time: one checks index.html and menu.html, one checks order.html. what is wrong on each page?",
+  "reply": "Both agents are done. The most serious problem is on `order.html`: **customers can't send an order**. These findings come from reading the source, not from testing in a browser.\n\n**`order.html`**\n- **Send button does nothing:** it is `type=\"button\"` with no script behind it, so clicking it has no effect and shows no error.\n- **Form has no destination:** `<form>` has no `action`, and the project has nothing to receive orders. Changing the button to `type=\"submit\"` would only reload the page, with the customer's details in the URL.\n- **Worth improving:** no fields are required, so blank orders could be sent once the form works. The page also has no link to the menu or home page.\n\n**`menu.html`**\n- **Broken contact link:** \"Contact us\" points to `old/contact.php`, which isn't in the project.\n- **Worth improving:** prices show no currency, there are no links to Home or Order, and it's unclear whether the 24.00 carrot cake is whole or per slice.\n\n**`index.html`**\n- Nothing is broken for most visitors; it only has the shared issues below.\n\n**All three pages**\n- **No page language:** without `<html lang=\"en\">`, screen readers have to guess the language.\n- **No viewport tag:** the pages will probably show small text on phones.\n\nI haven't changed anything. I can fix the language and viewport tags, required fields and navigation links right away, but the two main fixes need answers from you.\n\n🧩 Skills: none · 🤖 Agents: Explore x2 · 📊 New chat\n\n1. Where should orders go: an email address, a form service, or your own server?\n2. Where should \"Contact us\" point?",
+  "model": "claude-opus-5-6",
+  "skills": [],
+  "agents": [
+    "Explore",
+    "Explore"
+  ],
+  "line": "🧩 Skills: none · 🤖 Agents: Explore x2 · 📊 New chat",
+  "correct": true
+}

@@ -1,0 +1,9 @@
+{
+  "ask": "what should i fix first?",
+  "reply": "Fix the sending first. Until orders actually reach you, nothing else on the form matters, and right now customers could think they've ordered when they haven't.\n\nDo it in this order:\n1. **Connect Send to a form service** that emails you each order. Include the confirmation and error messages in the same step, so customers know whether it worked.\n2. **Make the fields required and add a pickup date and time**, so every order you get is one you can fulfil.\n3. **Fix the \"Contact us\" link**, so customers have another way to reach you.\n\nThen place a test order from your phone and check that it arrives before you share the page.\n\nIf the site is already live, take the \"Order\" link off the homepage until step 1 is done, or replace it with your phone number.\n\nTo start, sign up for a form service such as Formspree and send me the form address it gives you. I can then connect it and do steps 1 and 2 together. For step 3, I need the phone number or email you want customers to use.\n\n🧩 Skills: none · 🤖 Agents: none · 📊 Chat size 26k, last reply wrote 950 tokens\n\nIs the site already live?",
+  "model": "claude-opus-5-6",
+  "skills": [],
+  "agents": [],
+  "line": "🧩 Skills: none · 🤖 Agents: none · 📊 Chat size 26k, last reply wrote 950 tokens",
+  "correct": true
+}

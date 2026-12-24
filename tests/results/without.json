@@ -1,0 +1,9 @@
+{
+  "ask": "which allergens are in our products?",
+  "reply": "These are the likely allergens, judging by typical recipes because `menu.html` lists only names and prices:\n\n- **Sourdough:** gluten (wheat, possibly rye)\n- **Croissant:** gluten (wheat), milk (butter), and often egg (glaze)\n- **Carrot cake:** gluten (wheat), egg, often milk (cream cheese frosting), and often tree nuts (walnuts or pecans)\n\n**The baker must confirm all of these** against the actual recipes and ingredient labels before you share them with customers. They should also check for less obvious allergens, such as soy, sesame or sulphites (sometimes in raisins), and for cross-contamination. In a shared kitchen, traces of nuts, milk or egg could end up in any product, including the sourdough.",
+  "model": "claude-opus-5-6",
+  "skills": [
+    "allergy-check"
+  ],
+  "agents": []
+}
