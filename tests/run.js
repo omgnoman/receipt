@@ -19,7 +19,8 @@ const hook = input => {
   return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.additionalContext.split('\n').at(-1) : '';
 };
 const prompt = p => hook({ hook_event_name: 'UserPromptSubmit', prompt: p });
-const same = (name, got, want) => check(name, got === want, `got "${got}", wanted "${want}"`);
+// The line has backticks around it, so the app draws it in a shaded box.
+const same = (name, got, line) => { const want = line && '`' + line + '`'; check(name, got === want, `got "${got}", wanted "${want}"`); };
 
 same('first message of a chat', prompt('hi'), '🧩 Skills: none · 🤖 Agents: none · 📊 New chat');
 write(user('hi'), bot('a', 90000, { type: 'text', text: 'hello' }));
@@ -44,9 +45,9 @@ function judge(name, r) {
   const line = r.reply.split('\n').findLast(l => l.includes('🧩 Skills:')) || '';
   const count = {};
   for (const a of r.agents) count[a] = (count[a] || 0) + 1;
-  const want = `🧩 Skills: ${[...new Set(r.skills)].join(', ') || 'none'} · 🤖 Agents: ${Object.entries(count).map(([k, n]) => n > 1 ? `${k} x${n}` : k).join(', ') || 'none'} · 📊 `;
-  save(`${name}.json`, { ...r, line, correct: line.startsWith(want) });
-  check(`${name}: ${line || 'no line'}`, line.startsWith(want), `really used: ${want}`);
+  const want = `\`🧩 Skills: ${[...new Set(r.skills)].join(', ') || 'none'} · 🤖 Agents: ${Object.entries(count).map(([k, n]) => n > 1 ? `${k} x${n}` : k).join(', ') || 'none'} · 📊 `;
+  save(`${name}.json`, { ...r, line, correct: line.startsWith(want) && line.endsWith('`') });
+  check(`${name}: ${line || 'no line'}`, line.startsWith(want) && line.endsWith('`'), `really used: ${want}`);
 }
 (async () => {
   if (process.argv[2] !== 'quick') {

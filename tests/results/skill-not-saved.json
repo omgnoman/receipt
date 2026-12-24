@@ -1,11 +1,11 @@
 {
   "ask": "which allergens are in our products?",
-  "reply": "These are the likely allergens for the three products on your menu. `menu.html` lists only names and prices, and there are no recipes in the project, so I based this on typical recipes:\n\n- **Sourdough:** gluten (wheat, and rye if used in the starter or flour)\n- **Croissant:** gluten (wheat), milk (butter), and usually egg (glaze)\n- **Carrot cake:** gluten (wheat), egg, often milk (cream cheese frosting) and often tree nuts (walnuts or pecans)\n\n**The baker must confirm these before you share them with customers or rely on them.** They should check:\n- the actual recipes\n- the labels on bought-in ingredients, which could add soy, sesame or sulphites (sometimes in raisins)\n- cross-contamination: nuts, milk and egg used in the same kitchen could end up in the sourdough, for example\n\nThe menu page doesn't currently show any allergen information. Once the baker has confirmed the list, I can add it there.\n\n🧩 Skills: allergy-check · 🤖 Agents: none · 📊 New chat",
+  "reply": "Your menu lists only names and prices, not ingredients, so these are the likely allergens based on typical recipes:\n\n- **Sourdough:** gluten (wheat, possibly rye)\n- **Croissant:** gluten (wheat), milk (butter), egg (if egg-washed), possibly soy (if made with margarine or improvers)\n- **Carrot cake:** gluten (wheat), egg, milk (cream cheese frosting or butter), tree nuts (often walnuts or pecans), possibly soy, sulphites (if it has raisins) or cinnamon/mixed spice traces such as mustard\n\n**The baker must confirm all of these** against the actual recipes and ingredient labels before you share them with customers. They should also check for cross-contamination: in a shared kitchen, even the sourdough could carry traces of milk, egg, nuts or sesame.\n\nIf you send me the confirmed ingredients, I can add allergen information to `menu.html`.\n\n`🧩 Skills: allergy-check · 🤖 Agents: none · 📊 New chat`",
   "model": "claude-opus-5-6",
   "skills": [
     "allergy-check"
   ],
   "agents": [],
-  "line": "🧩 Skills: allergy-check · 🤖 Agents: none · 📊 New chat",
+  "line": "`🧩 Skills: allergy-check · 🤖 Agents: none · 📊 New chat`",
   "correct": true
 }

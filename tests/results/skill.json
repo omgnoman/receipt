@@ -1,11 +1,11 @@
 {
   "ask": "which allergens are in our products?",
-  "reply": "These are the likely allergens, based on typical recipes. Your project has no ingredient lists, so **the baker must confirm them** before you share this with customers.\n\n- **Sourdough:** gluten (wheat, and rye if it's used in the starter or flour)\n- **Croissant:** gluten (wheat), milk (butter), and probably egg (glaze)\n- **Carrot cake:** gluten (wheat), egg, milk (if it has cream cheese frosting or butter), and possibly tree nuts (walnuts or pecans)\n\nAlso ask the baker about:\n- **Hidden ingredients:** soy (lecithin, margarine or some oils), sulphites (raisins or other dried fruit) and sesame (seeds or toppings).\n- **Cross-contamination:** if everything is made in one kitchen, traces of nuts, milk, egg or sesame could end up in any product, including the sourdough.\n\n`menu.html` doesn't currently show any allergen information. Once the baker confirms the list, I can add it there.\n\n🧩 Skills: allergy-check · 🤖 Agents: none · 📊 New chat",
+  "reply": "These are the likely allergens for the three products in `menu.html`. The menu gives no ingredients, so I'm going by typical recipes:\n\n- **Sourdough:** gluten (wheat, sometimes rye)\n- **Croissant:** gluten (wheat), milk (butter), egg (if egg-washed), possibly soy (if made with margarine or improvers)\n- **Carrot cake:** gluten (wheat), egg, milk (cream cheese frosting), nuts (often walnuts or pecans), possibly sulphites (if it has raisins)\n\n**The baker must confirm these before you share them with customers or put them on the menu.** They should check the actual recipes and supplier labels, plus any cross-contamination. For example, nuts in the carrot cake could affect the other products if they share equipment.\n\n`🧩 Skills: allergy-check · 🤖 Agents: none · 📊 New chat`",
   "model": "claude-opus-5-6",
   "skills": [
     "allergy-check"
   ],
   "agents": [],
-  "line": "🧩 Skills: allergy-check · 🤖 Agents: none · 📊 New chat",
+  "line": "`🧩 Skills: allergy-check · 🤖 Agents: none · 📊 New chat`",
   "correct": true
 }

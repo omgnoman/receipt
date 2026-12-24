@@ -1,9 +1,9 @@
 {
   "ask": "what should i fix first?",
-  "reply": "Fix sending first. Until the Send button delivers orders to you, nothing else on the form matters, and customers may think they've ordered when they haven't.\n\nI'd use a hosted form service that emails you each order, since your site has no backend. You create the form there and give me the address it provides. I'll then connect it in `order.html`, make name, phone and order required, and add a confirmation message. After that, we send a test order and check that it reaches you.\n\nIf the site is already live, remove the \"Order\" link from `index.html` until this works, so you don't lose real orders.\n\nNext, I'd add the pickup date and time, then fix the \"Contact us\" link and the mobile layout.\n\n🧩 Skills: none · 🤖 Agents: none · 📊 Chat size 26k, last reply wrote 930 tokens\n\nIs the site live now? If so, I can take the Order link down right away.",
+  "reply": "Fix the sending first. Until orders actually reach you, nothing else on the form matters.\n\nFor a small static site like this, I'd use a form service that emails you each order. You don't need to run a server, and it's a small change to `order.html`: point the form at the service's address and make Send a real submit button. You'd need to create the account yourself, then give me the form address it provides.\n\nIn the same edit, I'd make name, phone and order required, add a pickup date and time, and show a confirmation message. Then send a test order and check that it arrives before you share the page.\n\nIf customers can already see the site, take down the Order link on `index.html` for now, or replace it with your phone number, so nobody thinks they've placed an order when they haven't.\n\n`🧩 Skills: none · 🤖 Agents: none · 📊 Chat size 26k, last reply wrote 945 tokens`\n\nIs the site already live?",
   "model": "claude-opus-5-6",
   "skills": [],
   "agents": [],
-  "line": "🧩 Skills: none · 🤖 Agents: none · 📊 Chat size 26k, last reply wrote 930 tokens",
+  "line": "`🧩 Skills: none · 🤖 Agents: none · 📊 Chat size 26k, last reply wrote 945 tokens`",
   "correct": true
 }

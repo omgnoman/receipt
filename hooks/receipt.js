@@ -65,6 +65,9 @@ const used = f => [
   `🤖 Agents: ${list([...f.agents].map(([k, v]) => v > 1 ? `${k} x${v}` : k))}`,
 ].join(' · ');
 
+// Backticks give the line a shaded box in the app, so it stands apart from the reply.
+const boxed = line => '`' + line + '`';
+
 const tell = (event, text) => console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: event, additionalContext: text } }));
 
 if (process.argv[2]) {
@@ -82,7 +85,7 @@ if (process.argv[2]) {
     const file = fs.existsSync(h.transcript_path) ? h.transcript_path : null;
     if (/^\s*<task-notification>/.test(h.prompt || '')) {
       const f = file && facts(file, { calls: rows(seen) });
-      if (f) tell(h.hook_event_name, `Receipt line for this reply is now:\n${used(f)}${saved().usage}`);
+      if (f) tell(h.hook_event_name, `Receipt line for this reply is now:\n${boxed(used(f) + saved().usage)}`);
     } else {
       const last = file && facts(file, { answered: true });
       const usage = last ? ` · 📊 Chat size ${short(last.chat)}${last.chat > BIG_CHAT ? ' ⚠️ start a new chat soon' : ''}, last reply wrote ${short(last.out)} tokens` : ' · 📊 New chat';
@@ -91,8 +94,8 @@ if (process.argv[2]) {
       fs.writeFileSync(stats, JSON.stringify({ usage, line, cmd: cmd?.[1] }));
       fs.writeFileSync(seen, '');
       tell(h.hook_event_name, [
-        `End every final reply with the receipt line, on its own line, copied exactly (a closing question goes after it). Later messages may update it; use the newest. Never fill it in from memory. Receipt line:`,
-        line + usage].join('\n'));
+        `End every final reply with the receipt line, on its own line, copied exactly with its backticks (a closing question goes after it). Later messages may update it; use the newest. Never fill it in from memory. Receipt line:`,
+        boxed(line + usage)].join('\n'));
     }
   } else if (h.hook_event_name === 'PostToolUse') {
     if (/^(Skill|Agent|Task)$/.test(h.tool_name)) {
@@ -103,7 +106,7 @@ if (process.argv[2]) {
       const line = used(f);
       if (line !== old.line) {
         fs.writeFileSync(stats, JSON.stringify({ ...old, line }));
-        tell(h.hook_event_name, `Receipt line for this reply is now:\n${line}${old.usage}`);
+        tell(h.hook_event_name, `Receipt line for this reply is now:\n${boxed(line + old.usage)}`);
       }
     }
   }
